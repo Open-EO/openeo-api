@@ -61,8 +61,9 @@ info:
     If a URL should be publicly available to everyone, it can simply a user-specific URL, e.g. `https://openeo.example/processes/john_doe/ndvi`.
     For resources that should only be accessible to a certain group of user, a signed URL could be given, e.g. `https://openeo.example/processes/81zjh1tc2pt52gbx/ndvi`.
 
-    5. `derived_from`: URL to a STAC entity (e.g. a STAC Collection or STAC Item) that was used as input data for the resource, e.g. the STAC Collection that an openEO collection loads its data from or the STAC Items that batch job results were computed from.
+    5. `derived_from`: URL to a STAC entity (e.g. a STAC Collection or STAC Item) that was used as input data for the resource, e.g. a STAC Collection that an openEO collection is based on, but modifies (e.g. rescaled values, filtered items or renamed bands), or the STAC Items that batch job results were computed from.
     If the source metadata is not STAC, the relation type `via` can be used instead.
+    If the resource is an unmodified copy of the STAC entity, the relation type `canonical` should be used instead.
 
     Generally, it is RECOMMENDED adding descriptive titles (property `title`) and media type information (property `type`) for a better user experience.
 
@@ -4507,9 +4508,11 @@ components:
             metadata document following another standard such as ISO 19115 or DCAT.
 
             6. `derived_from`: URL to a STAC Collection or STAC Item that is used as input data
-            for this collection, e.g. the STAC Collection the data is loaded from or
+            for this collection, e.g. a STAC Collection that this collection is based on,
+            but modifies (e.g. rescaled values, filtered items or renamed bands), or
             the STAC Items that batch job results were computed from.
             If the source metadata is not STAC, the relation type `via` can be used instead.
+            If the collection is an unmodified copy of the STAC Collection, the relation type `canonical` should be used instead.
 
             7. `http://www.opengis.net/def/rel/ogc/1.0/queryables`: URL to the
             queryables endpoint at `/collections/{collection_id}/queryables`.
