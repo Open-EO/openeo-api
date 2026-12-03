@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Collections can be flagged as `experimental`
+- Collections and batch job results: New relation type `derived_from` [#604](https://github.com/Open-EO/openeo-api/issues/604)
 
 ### Deprecated
 
